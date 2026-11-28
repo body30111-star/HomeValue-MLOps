@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1216">
+  <title>HomeValue | House Price Estimate</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #e6eef0;
+      background: #0b1216;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --ink: #e6eef0;
+      --muted: #91a1a7;
+      --line: #29373c;
+      --green: #39bd98;
+      --green-dark: #229a79;
+      --soft-green: #17352e;
+      --card: #121c21;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 280px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 0, rgba(28, 91, 73, .22), transparent 31rem),
+        #0b1216;
+    }
+
+    button, input, select { font: inherit; }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    .topbar {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(208, 228, 230, .09);
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--green);
+      color: #081713;
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .brand-name { font-size: 16px; font-weight: 750; letter-spacing: -.3px; }
+    .brand-subtitle { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; font-weight: 400; }
+    .online { display: flex; align-items: center; gap: 9px; color: #a7bbb5; font-size: 12px; }
+    .online-dot { width: 8px; height: 8px; border-radius: 50%; background: #39bd98; box-shadow: 0 0 0 4px rgba(57, 189, 152, .14); }
+
+    main { padding: 48px 0 32px; }
+    .intro { max-width: 720px; margin: 0 auto 30px; text-align: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border: 1px solid #254a3f;
+      border-radius: 999px;
+      background: #132821;
+      color: #74d6b7;
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .eyebrow-mark { font-size: 14px; }
+    h1 { margin: 16px 0 10px; color: #edf4f5; font-size: clamp(30px, 5vw, 44px); letter-spacing: -1.3px; line-height: 1.2; }
+    .intro p { max-width: 590px; margin: 0 auto; color: #9aabb0; font-size: 15px; line-height: 1.8; }
+
+    .content { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 22px; align-items: start; }
+    .card { border: 1px solid #26353a; border-radius: 18px; background: var(--card); box-shadow: 0 18px 48px rgba(0, 0, 0, .17); }
+    .form-card { padding: 27px; }
+    .card-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 23px; }
+    .heading-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--soft-green);
+      color: #62d2ae;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .card-heading h2 { margin: 0; color: #e8f0f1; font-size: 17px; }
+    .card-heading p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 15px; }
+    .field { min-width: 0; }
+    .field label { display: block; margin-bottom: 7px; color: #c3d0d3; font-size: 12px; font-weight: 650; }
+    .field input, .field select {
+      width: 100%;
+      height: 45px;
+      padding: 0 12px;
+      border: 1px solid #304147;
+      border-radius: 10px;
+      outline: none;
+      background: #0d161a;
+      color: #e5edef;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .field input:focus, .field select:focus { border-color: #3dbd98; box-shadow: 0 0 0 3px rgba(57, 189, 152, .13); }
+    .field input[dir="ltr"] { text-align: left; }
+    .field small { display: block; margin-top: 5px; color: #8a9ba0; font-size: 10px; line-height: 1.5; }
+    .section-label {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 2px 0 -3px;
+      color: #93a6aa;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .section-label::after { height: 1px; flex: 1; background: var(--line); content: ""; }
+
+    .submit {
+      width: 100%;
+      min-height: 49px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 23px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--green);
+      color: #071712;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 750;
+      box-shadow: 0 7px 18px rgba(38, 163, 128, .15);
+      transition: background .15s, transform .15s;
+    }
+    .submit:hover { background: #51cda8; transform: translateY(-1px); }
+    .submit:disabled { cursor: wait; opacity: .7; transform: none; }
+    .submit-icon { font-size: 17px; }
+
+    .side { display: grid; gap: 15px; }
+    .result-card { padding: 22px; border-color: #285043; background: linear-gradient(145deg, #142720, #12201c); }
+    .result-label { color: #a4c6bb; font-size: 12px; font-weight: 650; }
+    .result-price { margin: 10px 0 3px; color: #6cdbb8; font-size: clamp(27px, 4vw, 36px); font-weight: 750; letter-spacing: -.8px; text-align: left; }
+    .result-currency { color: #91aaa1; font-size: 11px; }
+    .result-divider { height: 1px; margin: 17px 0 13px; background: #294339; }
+    .result-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #9bb0a8; font-size: 11px; }
+    .model-badge { padding: 5px 8px; border: 1px solid #31584a; border-radius: 7px; background: #192f27; color: #8ad9bd; font-size: 10px; }
+    .result-empty { display: flex; min-height: 180px; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .empty-icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 17px; background: #1a332b; color: #69cbaa; font-size: 23px; }
+    .result-empty h3 { margin: 13px 0 5px; color: #e3eded; font-size: 14px; }
+    .result-empty p { max-width: 220px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .result-card.has-result .result-empty { display: none; }
+    .result-card:not(.has-result) .result-value { display: none; }
+    .error-message { margin-top: 12px; color: #ff938b; font-size: 12px; line-height: 1.6; }
+    [hidden] { display: none !important; }
+
+    .info-card { padding: 18px 19px; }
+    .info-title { display: flex; align-items: center; gap: 8px; margin: 0 0 9px; color: #dce7e9; font-size: 12px; }
+    .info-card p { margin: 0; color: #9aabb0; font-size: 11px; line-height: 1.9; }
+    .info-mark { color: #e5bd75; font-size: 15px; }
+    footer { padding: 20px 0 27px; color: #829398; font-size: 10px; text-align: center; }
+
+    @media (max-width: 760px) {
+      .page { width: min(560px, calc(100% - 28px)); }
+      .topbar { height: 70px; }
+      main { padding-top: 35px; }
+      .content { grid-template-columns: 1fr; }
+      .side { grid-row: 1; }
+      .result-empty { min-height: 130px; }
+    }
+
+    @media (max-width: 480px) {
+      .form-card { padding: 20px 16px; }
+      .form-grid { gap: 14px 10px; }
+      .field label { min-height: 30px; line-height: 1.5; }
+      .online { font-size: 0; }
+      .online-dot { width: 9px; height: 9px; }
+      h1 { letter-spacing: -.8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span class="brand-name">HomeValue<span class="brand-subtitle">Smart property estimates</span></span>
+      </a>
+      <span class="online"><span class="online-dot" aria-hidden="true"></span>Estimation service online</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <span class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✦</span> AI-powered property estimate</span>
+        <h1>What's your home worth?</h1>
+        <p>Enter a few property details and get an instant estimate from our house price model.</p>
+      </section>
+
+      <div class="content">
+        <section class="card form-card" aria-labelledby="form-title">
+          <div class="card-heading">
+            <span class="heading-icon" aria-hidden="true">⌂</span>
+            <div>
+              <h2 id="form-title">Property details</h2>
+              <p>Tell us about the home you want to estimate</p>
+            </div>
+          </div>
+
+          <form id="prediction-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="sqft_living">Living area (sq ft)</label>
+                <input id="sqft_living" name="sqft_living" type="number" min="1" step="1" value="1800" required>
+              </div>
+              <div class="field">
+                <label for="bathrooms">Bathrooms</label>
+                <input id="bathrooms" name="bathrooms" type="number" min="0.5" step="0.25" value="2.5" required>
+              </div>
+              <div class="field">
+                <label for="yr_built">Year built</label>
+                <input id="yr_built" name="yr_built" type="number" min="1800" max="2026" step="1" value="1990" required>
+              </div>
+              <div class="field">
+                <label for="grade">Build quality (1–13)</label>
+                <input id="grade" name="grade" type="number" min="1" max="13" step="1" value="7" required>
+              </div>
+
+              <div class="section-label">Location & surroundings</div>
+              <div class="field">
+                <label for="zipcode">ZIP code</label>
+                <input id="zipcode" name="zipcode" type="number" min="98000" max="99999" step="1" value="98103" required>
+              </div>
+              <div class="field">
+                <label for="waterfront">Waterfront property</label>
+                <select id="waterfront" name="waterfront">
+                  <option value="0" selected>No</option>
+                  <option value="1">Yes</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="view">View quality</label>
+                <select id="view" name="view">
+                  <option value="0" selected>No special view</option>
+                  <option value="1">1 — Fair</option>
+                  <option value="2">2 — Average</option>
+                  <option value="3">3 — Good</option>
+                  <option value="4">4 — Excellent</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sqft_living15">Nearby homes average area (sq ft)</label>
+                <input id="sqft_living15" name="sqft_living15" type="number" min="1" step="1" value="1800" required>
+              </div>
+
+              <div class="section-label">Location coordinates</div>
+              <div class="field">
+                <label for="lat">Latitude</label>
+                <input id="lat" name="lat" type="number" step="any" value="47.67" dir="ltr" required>
+              </div>
+              <div class="field">
+                <label for="long">Longitude</label>
+                <input id="long" name="long" type="number" step="any" value="-122.34" dir="ltr" required>
+              </div>
+            </div>
+
+            <button class="submit" id="submit-button" type="submit">
+              <span class="submit-icon" aria-hidden="true">✦</span>
+              <span id="button-label">Estimate home price</span>
+            </button>
+            <p class="error-message" id="error-message" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <aside class="side">
+          <section class="card result-card" id="result-card" aria-live="polite">
+            <div class="result-empty">
+              <span class="empty-icon" aria-hidden="true">↙</span>
+              <h3>Your estimate will appear here</h3>
+              <p>Enter the property details and select “Estimate home price” to see the result.</p>
+            </div>
+            <div class="result-value">
+              <div class="result-label">Estimated home value</div>
+              <div class="result-price" id="result-price" dir="ltr"></div>
+              <div class="result-currency">U.S. dollars</div>
+              <div class="result-divider"></div>
+              <div class="result-foot">
+                <span>Estimated by the ML model</span>
+                <span class="model-badge" id="model-version"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card info-card">
+            <h3 class="info-title"><span class="info-mark" aria-hidden="true">ⓘ</span> About this estimate</h3>
+            <p>The model was trained on homes in the Seattle area. Use location details from that region for a more relevant estimate. This is an estimate in USD, not a formal appraisal.</p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer>Each estimate is logged to MLflow for model tracking.</footer>
+  </div>
+
+  <script>
+    const form = document.getElementById("prediction-form");
+    const submitButton = document.getElementById("submit-button");
+    const buttonLabel = document.getElementById("button-label");
+    const errorMessage = document.getElementById("error-message");
+    const resultCard = document.getElementById("result-card");
+    const integerFields = new Set([
+      "sqft_living",
+      "waterfront",
+      "view",
+      "grade",
+      "yr_built",
+      "zipcode",
+      "sqft_living15",
+    ]);
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      errorMessage.hidden = true;
+      submitButton.disabled = true;
+      buttonLabel.textContent = "Calculating estimate...";
+
+      const payload = Object.fromEntries(
+        Array.from(new FormData(form).entries(), ([name, value]) => [
+          name,
+          integerFields.has(name) ? Number.parseInt(value, 10) : Number.parseFloat(value),
+        ]),
+      );
+
+      try {
+        const response = await fetch("/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+          const detail = Array.isArray(result.detail)
+            ? result.detail.map((item) => item.msg).join("; ")
+            : result.detail;
+          throw new Error(detail || "Could not estimate the price. Check the details and try again.");
+        }
+
+        document.getElementById("result-price").textContent = new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: result.currency,
+          maximumFractionDigits: 0,
+        }).format(result.predicted_price);
+        document.getElementById("model-version").textContent =
+          `Model ${result.model_version}`;
+        resultCard.classList.add("has-result");
+      } catch (error) {
+        errorMessage.textContent = error.message || "Could not connect to the service. Please try again.";
+        errorMessage.hidden = false;
+      } finally {
+        submitButton.disabled = false;
+        buttonLabel.textContent = "Estimate home price";
+      }
+    });
+  </script>
+</body>
+</html>
